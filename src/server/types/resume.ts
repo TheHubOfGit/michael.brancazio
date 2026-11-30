@@ -80,6 +80,7 @@ export interface ResumeProject {
   title: string;
   job?: string;
   org?: string;
+  url?: string;
   year: string;
   icon: string;
   color: string;

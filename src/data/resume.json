@@ -637,6 +637,21 @@
       "impact": "Recommendations could cut turnover time by 35%.",
       "tags": ["Process improvement", "Healthcare operations", "Research"],
       "visibility": { "portfolio": true, "os": true, "chatbot": true }
+    },
+    {
+      "id": "portfolio-site",
+      "title": "Portfolio Website",
+      "org": "michaelbrancazio.pages.dev",
+      "url": "https://michaelbrancazio.pages.dev/main",
+      "year": "Live",
+      "icon": "sparkles",
+      "color": "#0a84ff",
+      "file": "portfolio.html",
+      "ext": "html",
+      "desc": "The classic interactive web portfolio featuring a custom Gemini API chatbot, live voice mode, a Matter.js physics theme toggle, and an animated career timeline.",
+      "impact": "Synced live with PortfolioOS through a shared Cloudflare Worker and canonical resume source.",
+      "tags": ["HTML/CSS/JS", "Gemini API", "Matter.js", "Cloudflare Workers"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
     }
   ]
 }
