@@ -372,7 +372,7 @@
                                 <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
                             </svg>
                         </button>
-                        <div class="horizontal-scroll-container">
+                        <div class="horizontal-scroll-container" id="current-experience-container">
                             <div class="card card-large">
                                 <img class="logo-badge" src="images/NYP.jpg" alt="NewYork-Presbyterian Logo">
                                 <div class="card-scrollable-content">
@@ -605,7 +605,7 @@
                                 <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
                             </svg>
                         </button>
-                        <div class="horizontal-scroll-container">
+                        <div class="horizontal-scroll-container" id="previous-experience-container">
                             <div class="card card-wide">
                                 <img class="logo-badge" src="images/NYP.jpg" alt="NewYork-Presbyterian Logo">
                                 <div class="card-scrollable-content">
@@ -723,35 +723,7 @@
                                 <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
                             </svg>
                         </button>
-                        <div class="horizontal-scroll-container">
-                            <!-- Mayo Clinic role: kept in source, hidden from the page for now.
-                            <div class="card">
-                                <img class="logo-badge" src="images/mayo-clinic.png" alt="Mayo Clinic Logo">
-                                <div class="card-scrollable-content">
-                                    <div class="experience-card">
-                                        <div class="experience-title">Senior BI Developer</div>
-                                        <div class="experience-date">Oct 2026 -<br>Mar 2027</div>
-                                        <div class="experience-company">Mayo Clinic, Rochester, MN (Remote)</div>
-                                        <div class="experience-description">
-                                            <ul>
-                                                <li>Rearchitected the upstream data structure for the ambient voice
-                                                    technology (AVT) program using a medallion architecture, building a
-                                                    dataflow from Google BigQuery into a Microsoft Fabric Lakehouse
-                                                    upstream and a Gold layer feeding a Power BI semantic model
-                                                    downstream</li>
-                                                <li>Centralized enterprise ambient voice data across vendors and
-                                                    established data governance standards for the AVT program</li>
-                                                <li>Built a unified Power BI dashboard on top of the semantic model
-                                                    incorporating all ambient voice vendors</li>
-                                                <li>Built a custom TypeScript Microsoft Fabric App dashboard backed by
-                                                    the semantic model, featuring an integrated Fabric Data Agent</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            -->
-
+                        <div class="horizontal-scroll-container" id="consulting-experience-container">
                             <div class="card">
                                 <img class="logo-badge" src="images/Beezwax.jpeg" alt="Beezwax Logo">
                                 <div class="card-scrollable-content">
@@ -843,7 +815,7 @@
                                 <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
                             </svg>
                         </button>
-                        <div class="horizontal-scroll-container">
+                        <div class="horizontal-scroll-container" id="education-skills-container">
                             <div class="card" data-job-target="education">
                                 <img class="logo-badge" src="images/Hofstra.png" alt="Hofstra University Logo">
                                 <div class="card-scrollable-content">
@@ -2133,8 +2105,9 @@
 
 
 
-    <!-- Chatbot JavaScript -->
+    <!-- Chatbot & Shared Resume JavaScript -->
     <script>const CHATBOT_WORKER_URL = 'https://portfolio-chatbot-worker.dyingcode.workers.dev';</script>
+    <script src="assets/js/resume-renderer.js"></script>
     <script src="assets/js/chatbot.js"></script>
 
     <script>

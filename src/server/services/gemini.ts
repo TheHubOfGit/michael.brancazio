@@ -1,6 +1,7 @@
 import { CONFIG } from '../config';
 import { readBoundedText } from '../middleware/body';
 import { buildSystemPrompt } from './contextEngine';
+import { buildResumeChatContext } from './resume';
 
 export interface GeminiCallOptions {
   message: string;
@@ -23,9 +24,15 @@ export class GeminiServiceError extends Error {
 }
 
 function buildPayload(message: string, context?: string) {
+  const resumeContext = buildResumeChatContext();
+  const parts = [`Portfolio context (canonical, public only):\n${resumeContext}`];
+  if (context && context.trim()) {
+    parts.push(`Conversation history:\n${context.trim()}`);
+  }
+  parts.push(`Current question: ${message}`);
   return {
     systemInstruction: { parts: [{ text: buildSystemPrompt() }] },
-    contents: [{ role: 'user', parts: [{ text: context ? `Portfolio context and conversation history:\n${context}\n\nCurrent question: ${message}` : message }] }],
+    contents: [{ role: 'user', parts: [{ text: parts.join('\n\n') }] }],
     generationConfig: { temperature: 0.7, maxOutputTokens: 1000 },
   };
 }

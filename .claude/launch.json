@@ -33,6 +33,18 @@
         "/Users/michaelbrancazio/Documents/Projects/michael.brancazio"
       ],
       "port": 8124
+    },
+    {
+      "name": "os-emulator",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8125",
+        "--directory",
+        "/Users/michaelbrancazio/Documents/Projects/michael.brancazio-os/dist"
+      ],
+      "port": 8125
     }
   ]
 }

@@ -6,7 +6,7 @@ export function isAllowedOrigin(origin: string | null, env?: Env): boolean {
   if (CONFIG.ALLOWED_ORIGINS.some((allowed) => allowed === origin)) return true;
   if (env?.ALLOWED_ORIGINS?.split(',').some((allowed) => allowed.trim() === origin)) return true;
   // Only previews belonging to these portfolio projects are trusted.
-  return /^https:\/\/[a-z0-9-]+\.(?:michaelbrancazio|michaelbrancazio-resume)\.pages\.dev$/i.test(origin);
+  return /^https:\/\/[a-z0-9-]+\.(?:michaelbrancazio|michaelbrancazio-resume|michaelbrancazio-os)\.pages\.dev$/i.test(origin);
 }
 
 export function getCorsHeaders(request: Request, env?: Env): Record<string, string> {

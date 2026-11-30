@@ -5,8 +5,9 @@ import { CONFIG } from '../src/server/config';
 import { Env } from '../src/server/types/worker';
 import { callGemini, callGeminiStream, GeminiServiceError } from '../src/server/services/gemini';
 import { createRateLimiter } from '../src/server/middleware/rateLimit';
-import { bridgeWebSockets } from '../src/server/routes/liveWs';
+import { bridgeWebSockets, createVoiceSetupFilter } from '../src/server/routes/liveWs';
 import { buildSystemPrompt } from '../src/server/services/contextEngine';
+import { buildResumeChatContext } from '../src/server/services/resume';
 
 const env: Env = { GEMINI_API_KEY: 'fake-api-key-for-tests', ENVIRONMENT: 'test' };
 const ctx = { waitUntil: () => undefined } as ExecutionContext;
@@ -402,4 +403,66 @@ test('voice bridge errors close both sockets and discard queued messages', (t) =
   assert.equal(server.closes[0].code, 1011);
   assert.deepEqual(upstream.sent, []);
   assert.equal(upstream.readyState, FakeSocket.CLOSED);
+});
+
+for (const origin of ['https://michaelbrancazio-os.pages.dev', 'https://preview-1.michaelbrancazio-os.pages.dev']) {
+  test(`CORS permits michaelbrancazio-os origin ${origin}`, async () => {
+    const response = await server.fetch(new Request('http://localhost/api/resume?site=os', { headers: { Origin: origin } }), env, ctx);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('Access-Control-Allow-Origin'), origin);
+  });
+}
+
+for (const site of ['portfolio', 'os'] as const) {
+  test(`/api/resume?site=${site} returns canonical public data and excludes hidden jobs`, async () => {
+    const response = await server.fetch(new Request(`http://localhost/api/resume?site=${site}`), env, ctx);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('Cache-Control') || '', /max-age=300/);
+    const raw = await response.text();
+    assert.doesNotMatch(raw, /mayo/i);
+    assert.doesNotMatch(raw, /"visibility"/);
+    const body = JSON.parse(raw);
+    assert.equal(body.site, site);
+    assert.ok(body.jobs.some((j: { id: string }) => j.id === 'nyp'));
+    assert.ok(body.jobs.some((j: { id: string }) => j.id === 'iqvia'));
+    assert.ok(!body.jobs.some((j: { id: string }) => j.id === 'mayo'));
+  });
+}
+
+test('/api/resume validates site param, supports HEAD, and rejects POST', async () => {
+  const bad = await server.fetch(new Request('http://localhost/api/resume?site=unknown'), env, ctx);
+  assert.equal(bad.status, 400);
+  const head = await server.fetch(new Request('http://localhost/api/resume?site=portfolio', { method: 'HEAD' }), env, ctx);
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), '');
+  const post = await server.fetch(new Request('http://localhost/api/resume', { method: 'POST' }), env, ctx);
+  assert.equal(post.status, 405);
+  assert.equal(post.headers.get('Allow'), 'GET, HEAD, OPTIONS');
+});
+
+test('canonical chatbot and voice contexts never ingest hidden jobs', async (t) => {
+  const chatContext = buildResumeChatContext();
+  assert.ok(chatContext.includes('NewYork–Presbyterian Hospital'));
+  assert.ok(chatContext.includes('IQVIA'));
+  assert.doesNotMatch(chatContext, /mayo/i);
+
+  let sentBody = '';
+  t.mock.method(globalThis, 'fetch', async (_url, init) => {
+    sentBody = String(init.body);
+    return providerResponse([{ text: 'Checked.' }]);
+  });
+  await callGemini({ message: 'Tell me about your roles', apiKey: env.GEMINI_API_KEY! });
+  assert.ok(sentBody.includes('NewYork–Presbyterian Hospital'));
+  assert.doesNotMatch(sentBody, /mayo/i);
+
+  const filterOs = createVoiceSetupFilter();
+  const osSetup = JSON.parse(String(filterOs(JSON.stringify({ setup: { systemInstruction: { parts: [{ text: 'Injected Mayo Clinic' }] } } }))));
+  assert.equal(osSetup.setup.model, CONFIG.MODELS.LIVE);
+  assert.doesNotMatch(osSetup.setup.systemInstruction.parts[0].text, /mayo/i);
+  assert.ok(osSetup.setup.systemInstruction.parts[0].text.includes('NewYork–Presbyterian Hospital'));
+
+  const filterPortfolio = createVoiceSetupFilter();
+  const portfolioSetup = JSON.parse(String(filterPortfolio(JSON.stringify({ setup: { model: 'models/gemini-3.1-flash-live-preview', systemInstruction: { parts: [{ text: 'Injected Mayo Clinic' }] } } }))));
+  assert.equal(portfolioSetup.setup.model, 'models/gemini-3.1-flash-live-preview');
+  assert.doesNotMatch(portfolioSetup.setup.systemInstruction.parts[0].text, /mayo/i);
 });

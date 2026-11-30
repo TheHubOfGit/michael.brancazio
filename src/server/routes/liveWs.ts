@@ -4,6 +4,53 @@ import { logAuditEntry } from '../middleware/logger';
 import { errorResponse } from '../middleware/errorHandler';
 import { checkRateLimit, getClientIp, getRateLimitHeaders } from '../middleware/rateLimit';
 import { getCorsHeaders } from '../middleware/cors';
+import { buildVoicePrompt } from '../services/contextEngine';
+import { buildResumeChatContext } from '../services/resume';
+
+type ClientMessage = string | ArrayBuffer;
+
+/**
+ * Ensures voice sessions always use canonical, public-only resume context
+ * from the server (never hidden jobs) and fills default model/voice config
+ * when a client omits them (e.g. michaelbrancazio-os).
+ */
+export function createVoiceSetupFilter(): (data: ClientMessage) => ClientMessage | null {
+  let setupSeen = false;
+  const decoder = new TextDecoder();
+  return (data: ClientMessage): ClientMessage | null => {
+    if (setupSeen) return data;
+    let message: Record<string, unknown>;
+    try {
+      const text = typeof data === 'string' ? data : decoder.decode(data);
+      message = JSON.parse(text) as Record<string, unknown>;
+    } catch {
+      return data;
+    }
+    if (!message || typeof message !== 'object' || !message.setup || typeof message.setup !== 'object') {
+      return data;
+    }
+    setupSeen = true;
+    const clientSetup = message.setup as Record<string, unknown>;
+    const canonicalInstruction = `${buildVoicePrompt()}\n\nPortfolio context (canonical, public only):\n${buildResumeChatContext()}`;
+    const hasModel = typeof clientSetup.model === 'string' && clientSetup.model.trim().length > 0;
+    const setup: Record<string, unknown> = hasModel
+      ? {
+          ...clientSetup,
+          systemInstruction: { parts: [{ text: canonicalInstruction }] },
+        }
+      : {
+          model: CONFIG.MODELS.LIVE,
+          systemInstruction: { parts: [{ text: canonicalInstruction }] },
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: CONFIG.LIVE_VOICE } } },
+          },
+          inputAudioTranscription: {},
+          outputAudioTranscription: {},
+        };
+    return JSON.stringify({ setup });
+  };
+}
 
 function safeClose(socket: WebSocket, code: number, reason: string) {
   if (socket.readyState === WebSocket.CLOSED) return;
@@ -20,7 +67,12 @@ function normalizeCloseCode(code: number): number {
 }
 
 /** Owns both sockets and all timers for a single voice session. */
-export function bridgeWebSockets(server: WebSocket, upstream: WebSocket, onClose: (code: number) => void): () => void {
+export function bridgeWebSockets(
+  server: WebSocket,
+  upstream: WebSocket,
+  onClose: (code: number) => void,
+  filter?: (data: ClientMessage) => ClientMessage | null
+): () => void {
   const buffer: (string | ArrayBuffer)[] = [];
   const encoder = new TextEncoder();
   let bufferedBytes = 0;
@@ -63,9 +115,12 @@ export function bridgeWebSockets(server: WebSocket, upstream: WebSocket, onClose
   server.addEventListener('close', (event) => close(event.code, 'Voice session ended'));
   server.addEventListener('message', (event) => {
     if (ended) return;
-    const data = event.data;
+    const rawData = event.data as ClientMessage;
+    const rawBytes = typeof rawData === 'string' ? encoder.encode(rawData).byteLength : rawData.byteLength;
+    if (rawBytes > CONFIG.LIMITS.LIVE_MESSAGE_BYTES) { close(1009, 'Voice message is too large'); return; }
+    const data = filter ? filter(rawData) : rawData;
+    if (data === null) return;
     const bytes = typeof data === 'string' ? encoder.encode(data).byteLength : data.byteLength;
-    if (bytes > CONFIG.LIMITS.LIVE_MESSAGE_BYTES) { close(1009, 'Voice message is too large'); return; }
     if (upstream.readyState === WebSocket.OPEN) {
       send(upstream, data);
     } else if (upstream.readyState === WebSocket.CONNECTING) {
@@ -108,7 +163,7 @@ export async function handleLiveWebSocket(request: Request, env: Env): Promise<R
     upstream.binaryType = 'arraybuffer';
     stopBridge = bridgeWebSockets(server, upstream, (code) => {
       logAuditEntry({ ...audit, status: code === 1000 || code === 1001 ? 200 : 502, latencyMs: Date.now() - startTime });
-    });
+    }, createVoiceSetupFilter());
     logAuditEntry({ ...audit, status: 101, latencyMs: Date.now() - startTime });
     return new Response(null, { status: 101, webSocket: client, headers: { ...getCorsHeaders(request, env), ...rateHeaders } });
   } catch {

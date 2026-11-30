@@ -3,7 +3,9 @@ export const CONFIG = {
   MODELS: {
     PRIMARY: 'gemini-2.5-flash-lite',
     FALLBACK: 'gemini-3.5-flash-lite',
+    LIVE: 'models/gemini-3.8-live',
   },
+  LIVE_VOICE: 'Algenib',
   GEMINI_API_BASE: 'https://generativelanguage.googleapis.com/v1beta/models',
   GEMINI_LIVE_WS_BASE: 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent',
   ALLOWED_ORIGINS: [
@@ -11,14 +13,19 @@ export const CONFIG = {
     'https://michael.brancazio',
     'https://michaelbrancazio.pages.dev',
     'https://michaelbrancazio-resume.pages.dev',
+    'https://michaelbrancazio-os.pages.dev',
     'http://localhost:8080',
     'http://127.0.0.1:8080',
     'http://localhost:3000',
     'http://127.0.0.1:3000',
     'http://localhost:5173',
     'http://127.0.0.1:5173',
+    'http://localhost:8765',
+    'http://127.0.0.1:8765',
     'http://localhost:8787',
-    'http://127.0.0.1:8787'
+    'http://127.0.0.1:8787',
+    'http://localhost:8788',
+    'http://127.0.0.1:8788'
   ],
   RATE_LIMIT: {
     MAX_REQUESTS_PER_MINUTE: 40,

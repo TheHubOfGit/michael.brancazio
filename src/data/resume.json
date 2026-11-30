@@ -1,0 +1,642 @@
+{
+  "version": 1,
+  "contact": {
+    "name": "Michael Brancazio",
+    "title": "Data Engineer · AI Engineer · Full-Stack Developer",
+    "email": "michael.brancazio@gmail.com",
+    "phone": "(516) 375-1739",
+    "phoneRaw": "+15163751739",
+    "linkedin": "https://www.linkedin.com/in/michael-brancazio",
+    "linkedinLabel": "linkedin.com/in/michael-brancazio",
+    "location": "New York, NY"
+  },
+  "summary": "Data engineer and AI developer with 7+ years in healthcare and life-sciences analytics. I build data warehouses, BI dashboards, machine-learning models, and LLM/RAG tools that turn complex information into decisions — and I run data-literacy and AI upskilling programs that help teams actually use them.",
+  "dataStart": {
+    "year": 2019,
+    "month": 6
+  },
+  "chatNotes": [
+    "Michael has worked at IQVIA and NewYork-Presbyterian Hospital concurrently since January 2021 with flexible hours."
+  ],
+  "jobs": [
+    {
+      "id": "nyp",
+      "org": "NewYork–Presbyterian Hospital",
+      "short": "NewYork–Presbyterian",
+      "logoFile": "NYP.jpg",
+      "logoAlt": "NewYork-Presbyterian Logo",
+      "location": "New York, NY",
+      "section": "experience",
+      "kind": "full-time",
+      "color": "#d0021b",
+      "tag": "Healthcare · Enterprise data",
+      "visibility": {
+        "portfolio": true,
+        "os": true,
+        "chatbot": true
+      },
+      "roles": [
+        {
+          "id": "eng",
+          "bucket": "current",
+          "title": "Engineer, AI Implementation & AI Literacy",
+          "dates": "Jan 2025 – Present",
+          "bullets": [
+            {
+              "text": "Develop and implement a machine learning predictive model in Python to predict healthcare reimbursement likelihood, enhancing vendor referral efficiency and data-driven decision-making within NYP's Revenue Cycle Department",
+              "children": [
+                "Projected to reduce unnecessary vendor referrals by 30%, increase reimbursement rates on referred cases by 15%, and potentially save ~$500,000 annually through optimized vendor agreements and reduced operational costs"
+              ]
+            },
+            {
+              "text": "Engineer in-house LLMs leveraging RAG framework and vector-based retrieval to assist front-end users and developers in navigating proprietary data models, data definitions, and dashboards",
+              "children": [
+                "Create a full-stack web resource (HTML, CSS, Javascript) that aggregates all Access-to-Care department data, integrating a custom chatbot trained on department-specific documentation and data models",
+                "Scale tool & model across multiple teams and departments, facilitating broader organizational adoption and enhancing enterprise-wide efficiency; leverage Azure Machine Learning and Azure Cognitive Services to deploy predictive models",
+                "Worked in agile sprints to rapidly develop, test, and deploy chatbot models with data literacy programs",
+                "Fine-tune open-source models (Gemma & Llama) using QLoRA on proprietary organizational data",
+                "Create CLI tool for developers to query data governance metadata, including documentation, definitions, and owners"
+              ]
+            },
+            "Transition of Tableau dashboards to Microsoft PowerBI, from visualizations to translation of calculations to DAX format",
+            "Champion a data-driven culture by deploying organization-wide data literacy and AI upskilling programs, focusing on predictive analytics, machine learning, and data visualization",
+            "Partner with Clinical and IT teams to identify high-impact use cases for artificial intelligence, including natural language processing (NLP), deep learning, and computer vision applications",
+            "Lead training workshops and curate digital resources to empower staff in leveraging big data, advanced analytics, and AI tools for data-informed decisions",
+            "Serve as a strategic advisor on AI/ML innovations and emerging technologies such as augmented intelligence and automated data workflows, providing leadership insights for scalable AI solutions",
+            "Stewarded Snowflake migration and adaptation, creating Snowflake AI Skills, MCPs, and internal trainings around Snowflake Cortex AI, CoCo, and Cowork"
+          ]
+        },
+        {
+          "id": "bid",
+          "bucket": "current",
+          "title": "Business Intelligence Developer, Data Strategy",
+          "dates": "Apr 2022 – Jan 2025",
+          "bullets": [
+            {
+              "text": "Rollout in-house data warehousing initiative, 'JupiterGOLD', along with manage proper data governance policy",
+              "children": [
+                "Establish standard practices and templates for all reporting tables",
+                "Build in-query error reporting with QA checks delivered via email to database administrators"
+              ]
+            },
+            "Create checklist for table creation, production server requirements, and data mart/data source standards",
+            "Implemented star and snowflake schema design for Palliative Care data marts, creating optimized fact and dimension tables that reduced query complexity while maintaining granular patient outcome metrics",
+            "Utilize Epic Clarity data model for custom reporting on various enterprise initiatives (i.e., Opioid guideline monitoring, Parkinson's patient registry, Press Ganey score assessment)",
+            "Collaborate on the creation of a shared resource guide & formal documentation for all in-house data projects, scripts, and dashboards",
+            "Communicate with organizational stakeholders on business case for each report",
+            "Ensure proper QA/QC procedures are formalized and checked",
+            "Establish a working list of FAQs and other communication documents via SharePoint (white papers, etc)"
+          ]
+        },
+        {
+          "id": "srca",
+          "bucket": "previous",
+          "title": "Senior Revenue Cycle Analyst",
+          "dates": "May 2021 – Apr 2022",
+          "bullets": [
+            "Automate financial reports and analysis of monthly finances for 9 hospitals using Tableau dashboards",
+            "Collaborate with enterprise data warehouse, data governance, and business teams on data quality issues",
+            "Organize complex data modeling, data manipulation, and visualizations for numerous revenue cycle projects"
+          ]
+        },
+        {
+          "id": "rca",
+          "bucket": "previous",
+          "title": "Revenue Cycle Analyst",
+          "dates": "Jul 2019 – May 2021",
+          "bullets": [
+            "Lead transition of monthly financial report generation from Excel into Python",
+            "Utilize Pandas, NumPy, and PETL to create and generate cleaner data pipelines and reports",
+            "Calculate key financial performance metrics (KPIs), including NCR, RAO, and TPRR",
+            "Convert a 3-day manual process into a 30-minute automated process, reducing time by greater than 90%"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iqvia",
+      "org": "IQVIA, Boston MA (Remote)",
+      "short": "IQVIA",
+      "logoFile": "IQVIA.png",
+      "logoAlt": "IQVIA Logo",
+      "location": "Boston, MA (Remote)",
+      "section": "experience",
+      "kind": "full-time",
+      "color": "#0072ce",
+      "tag": "Life sciences · Analytics",
+      "visibility": {
+        "portfolio": true,
+        "os": true,
+        "chatbot": true
+      },
+      "roles": [
+        {
+          "id": "iqvia",
+          "bucket": "current",
+          "title": "Data Analyst / Consultant",
+          "dates": "Jan 2021 – Present",
+          "bullets": [
+            {
+              "text": "Perform descriptive and diagnostic analytics highlighting historical trends and KPIs for pharmaceutical business reviews",
+              "children": [
+                "Creation and modification of complex SQL queries to identify seasonal product trends and outliers that have significant financial implications for clients",
+                "Utilization of Power Query within Excel for sourcing SQL data for simple reporting needs and data modeling via Power Pivot",
+                "Create projections that optimize reimbursement programs that improved patient utilization while maintaining a positive ROI"
+              ]
+            },
+            "Present year-end as well as quarterly business reviews to high-profile clients (Pfizer, Novartis, AbbVie, etc.)",
+            "Build and manage close relationships with clients providing them with customized analytics, reports, and presentations",
+            "Employ Microsoft PowerBI for the automation of reports and building of dashboards for clients",
+            "Implement new predictive analytics to measure transactions and spend projects on a monthly, quarterly, and yearly basis",
+            {
+              "text": "Manage and lead 3 analysts; head Machine Learning & Forecasting initiative within PAAS",
+              "children": [
+                "Build machine learning forecasting models tailored to each product, brand, and client; utilize Prophet and Plotly",
+                "Utilize Prophet, Plotly, and Tkinter to create user-friendly tools for analysts"
+              ]
+            },
+            "Automate Accumulator and Maximizer Solutions with SQL SPROCs (Stored Procedures), reducing concurrent server load and manual analyst querying by 90%",
+            "Greenfield a vector-based developer-facing chatbot to streamline data governance and schema navigation",
+            "Lead AI strategy, implementation, and adoption by integrating Cursor IDE (and CLI), Copilot, Claude Code, and OpenAI Codex into team workflows; organized shared repository of context for consistent business logic and generative output",
+            "Engineered a production ready multi-agent execution harness using LangGraph and the Cursor SDK, enabling proprietary use across analytics teams and reducing AI tooling costs by 66%"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mayo",
+      "org": "Mayo Clinic, Rochester, MN (Remote)",
+      "short": "Mayo Clinic",
+      "logoFile": "mayo-clinic.png",
+      "logoAlt": "Mayo Clinic Logo",
+      "location": "Rochester, MN (Remote)",
+      "section": "consulting",
+      "kind": "consulting",
+      "color": "#0057b8",
+      "tag": "Healthcare · Ambient voice data",
+      "visibility": {
+        "portfolio": false,
+        "os": false,
+        "chatbot": false
+      },
+      "roles": [
+        {
+          "id": "mayo",
+          "bucket": "consulting",
+          "title": "Senior BI Developer",
+          "dates": "Oct 2026 – Mar 2027",
+          "bullets": [
+            "Rearchitected the upstream data structure for the ambient voice technology (AVT) program using a medallion architecture, building a dataflow from Google BigQuery into a Microsoft Fabric Lakehouse upstream and a Gold layer feeding a Power BI semantic model downstream",
+            "Centralized enterprise ambient voice data across vendors and established data governance standards for the AVT program",
+            "Built a unified Power BI dashboard on top of the semantic model incorporating all ambient voice vendors",
+            "Built a custom TypeScript Microsoft Fabric App dashboard backed by the semantic model, featuring an integrated Fabric Data Agent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beezwax",
+      "org": "Beezwax Datatools, Oakland CA (Remote)",
+      "short": "Beezwax",
+      "logoFile": "Beezwax.jpeg",
+      "logoAlt": "Beezwax Logo",
+      "location": "Oakland, CA (Remote)",
+      "section": "consulting",
+      "kind": "consulting",
+      "color": "#f5a623",
+      "tag": "Analytics consulting",
+      "visibility": {
+        "portfolio": true,
+        "os": true,
+        "chatbot": true
+      },
+      "roles": [
+        {
+          "id": "beezwax",
+          "bucket": "consulting",
+          "title": "Analytics Consultant",
+          "dates": "Nov 2022 – Jun 2023",
+          "bullets": [
+            "Work closely with clients to create tailored analytic solutions to improve business processes",
+            "Help clients understand their business better by identifying trends in the data",
+            "Tailor analytics, dashboards, and visualizations to personalize business solutions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temple",
+      "org": "Temple University, Philadelphia PA (Remote)",
+      "short": "Temple University",
+      "logoFile": "Temple.jpeg",
+      "logoAlt": "Temple University Logo",
+      "location": "Philadelphia, PA (Remote)",
+      "section": "consulting",
+      "kind": "consulting",
+      "color": "#9d2235",
+      "tag": "Higher-ed BI",
+      "visibility": {
+        "portfolio": true,
+        "os": true,
+        "chatbot": true
+      },
+      "roles": [
+        {
+          "id": "temple",
+          "bucket": "consulting",
+          "title": "Tableau Developer",
+          "dates": "Jun 2022 – Dec 2022",
+          "bullets": [
+            "Construct university dashboards for university president and provosts",
+            "Design multi-page views for financial, academic/educational, athletic performance, and comparative trends",
+            "Calculate and derive custom KPIs for university operations",
+            "Assist with Integrated Postsecondary Education Data System (IPEDS) data submission"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maginative",
+      "org": "maginative, Boston MA",
+      "short": "maginative",
+      "logoFile": "maginative.jpeg",
+      "logoAlt": "Maginative Logo",
+      "location": "Boston, MA",
+      "section": "consulting",
+      "kind": "consulting",
+      "color": "#222222",
+      "tag": "Data consulting",
+      "parttime": true,
+      "visibility": {
+        "portfolio": true,
+        "os": true,
+        "chatbot": true
+      },
+      "roles": [
+        {
+          "id": "maginative",
+          "bucket": "consulting",
+          "title": "Consultant",
+          "dates": "Mar 2021 – Present",
+          "bullets": [
+            "Create survey response dashboard for The American International School of Muscat",
+            "Develop Google Analytics custom dashboard for Relay Graduate School of Education",
+            "Perform data audit for Raven360, including analyzing existing data tools",
+            "Propose structural data governance toolset for enhanced data capture"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icl",
+      "org": "ICL, Brooklyn NY",
+      "short": "ICL",
+      "logoFile": "ICL.png",
+      "logoAlt": "ICL Logo",
+      "location": "Brooklyn, NY",
+      "section": "experience",
+      "kind": "full-time",
+      "color": "#6b7280",
+      "tag": "Healthcare operations",
+      "visibility": {
+        "portfolio": true,
+        "os": true,
+        "chatbot": true
+      },
+      "roles": [
+        {
+          "id": "icl",
+          "bucket": "previous",
+          "title": "Administrative Manager",
+          "dates": "Oct 2018 – Jul 2019",
+          "bullets": [
+            "Help open new East New York Hub; participate in crucial initial processes and structuring of operations",
+            "Manage healthcare facility of 200+ staff housing clinics and offices, as well as oversee day-to-day operations",
+            "Lead daily conferences to collaborate on issues & goals; communicate regularly with executive team on company vision",
+            "Create, maintain, and interpret analytical building reports from the BMS (Building Management System)",
+            "Create, design, and implement Temperature Reporting System (TRS) backend and UI & Intrasite Homepage for both the tracking and analysis of staff moral as well as improving communication and systematic information flow"
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Health Administration (MHA)",
+      "school": "Hofstra University",
+      "date": "May 2018",
+      "logoFile": "Hofstra.png"
+    },
+    {
+      "degree": "Bachelor of Science in Health Science (BS)",
+      "school": "Hofstra University",
+      "date": "May 2016",
+      "logoFile": "Hofstra.png"
+    }
+  ],
+  "skillTags": [
+    { "name": "SQL" },
+    {
+      "name": "Python",
+      "id": "python-skill-tag",
+      "tooltipTitle": "Key Packages:",
+      "tooltipLines": [
+        "Pandas, NumPy",
+        "Scikit-learn",
+        "TensorFlow, PyTorch",
+        "Matplotlib, Seaborn, Plotly"
+      ]
+    },
+    { "name": "Tableau" },
+    { "name": "Power BI" },
+    { "name": "Snowflake" },
+    { "name": "Data Science" },
+    { "name": "Business Intelligence" },
+    {
+      "name": "AI",
+      "tooltipTitle": "Applied Across:",
+      "tooltipLines": [
+        "Predictive modeling, deep learning",
+        "NLP & computer vision",
+        "Azure ML & Cognitive Services",
+        "AI literacy & enablement"
+      ]
+    },
+    {
+      "name": "LLMs",
+      "tooltipTitle": "Key Tools:",
+      "tooltipLines": [
+        "RAG & vector retrieval",
+        "Gemini, Gemma, Llama",
+        "QLoRA fine-tuning",
+        "Custom chatbots & agents"
+      ]
+    },
+    { "name": "Agentic Development" },
+    { "name": "Machine Learning" },
+    { "name": "Data Governance" },
+    { "name": "Epic EHR" },
+    { "name": "Excel" },
+    { "name": "R" },
+    { "name": "Data Visualization" },
+    {
+      "name": "Microsoft Fabric",
+      "tooltipClass": "tooltip-up-left",
+      "tooltipTitle": "Key Components:",
+      "tooltipLines": [
+        "Power BI",
+        "Fabric Apps, Fabric Data Agents",
+        "Lakehouses, Warehouses",
+        "Data Flows"
+      ]
+    }
+  ],
+  "skillGroups": [
+    { "group": "Languages", "items": ["SQL", "Python", "R", "DAX", "JavaScript", "HTML / CSS"] },
+    { "group": "Data & BI", "items": ["Tableau", "Power BI", "Excel (Power Query · Power Pivot)", "Business Intelligence", "Data Visualization", "Data modeling (star / snowflake)"] },
+    { "group": "Data platforms", "items": ["Snowflake (Cortex AI)", "Microsoft Fabric (Lakehouses · Warehouses · Data Flows · Fabric Data Agents)", "Epic EHR (Clarity)", "Azure Machine Learning", "Azure Cognitive Services", "SharePoint"] },
+    { "group": "AI / ML", "items": ["AI", "Machine Learning", "Data Science", "LLMs", "RAG & vector retrieval", "Fine-tuning (QLoRA · Gemma · Llama)", "Agentic Development", "LangGraph", "MCP", "Prophet", "XGBoost"] },
+    { "group": "AI dev tools", "items": ["Claude Code", "Cursor IDE / CLI / SDK", "GitHub Copilot", "OpenAI Codex"] },
+    { "group": "Python libraries", "items": ["Pandas", "NumPy", "PETL", "Plotly", "Tkinter"] },
+    { "group": "Practices", "items": ["Data Governance", "QA / QC", "Agile sprints", "Stakeholder reporting", "Training & enablement"] }
+  ],
+  "certifications": [
+    { "name": "Snowflake (Multiple Badges)", "sub": "Snowflake", "logoFile": "snowflake.png", "logoAlt": "Snowflake Logo" },
+    { "name": "Tableau Certified Data Analyst", "sub": "Tableau", "logoFile": "tableau.png", "logoAlt": "Tableau Logo" },
+    { "name": "Microsoft Office Specialist (MOS)", "sub": "Excel 2016 & Advanced Excel 2016", "logoFile": "excel.png", "logoAlt": "Excel Logo" },
+    { "name": "Harvard ManageMentor", "sub": "Harvard Business Review", "logoFile": "hardvardbusinessrreview.png", "logoAlt": "Harvard Business Review Logo", "color": "#a51c30", "icon": "cap" },
+    { "name": "AI Strategy", "sub": "eCornell", "logoFile": "ecornell.png", "logoAlt": "eCornell Logo" },
+    { "name": "Data Science", "sub": "eCornell", "logoFile": "ecornell.png", "logoAlt": "eCornell Logo" },
+    { "name": "Machine Learning", "sub": "eCornell", "logoFile": "ecornell.png", "logoAlt": "eCornell Logo" },
+    { "name": "Business Economics", "sub": "eCornell", "logoFile": "ecornell.png", "logoAlt": "eCornell Logo" },
+    { "name": "Machine Learning by Stanford University", "sub": "Coursera", "logoFile": "coursera.png", "logoAlt": "Coursera Logo" },
+    { "name": "Intermediate Python for Data Science", "sub": "DataCamp", "logoFile": "datacamp.png", "logoAlt": "DataCamp Logo" },
+    { "name": "SQL for Data Science & Joining Data in SQL", "sub": "DataCamp", "logoFile": "datacamp.png", "logoAlt": "DataCamp Logo" },
+    { "name": "Python & SQL (Advanced)", "sub": "HackerRank", "logoFile": "hackerrank.png", "logoAlt": "HackerRank Logo" },
+    { "name": "Google AI Essentials", "sub": "Coursera", "logoFile": "coursera.png", "logoAlt": "Coursera Logo" },
+    { "name": "Google Agile Essentials", "sub": "Coursera", "logoFile": "coursera.png", "logoAlt": "Coursera Logo" },
+    { "name": "Google Project Management: Professional Certificate", "sub": "Coursera", "logoFile": "coursera.png", "logoAlt": "Coursera Logo" }
+  ],
+  "memberships": [
+    { "name": "Upsilon Phi Delta Honor Society", "sub": "Association of University Programs in Health Administration", "icon": "users" },
+    { "name": "Healthcare Leaders of New York (HLNY)", "sub": "Chapter of The American College of Healthcare Executives", "icon": "building" },
+    { "name": "Future Healthcare Leaders", "sub": "Hofstra University", "icon": "shield" }
+  ],
+  "capabilities": [
+    { "icon": "database", "color": "#ff9f0a", "title": "Data engineering & BI", "text": "Warehouses, data marts, governance, and dashboards in SQL, Snowflake, Tableau, and Power BI." },
+    { "icon": "sparkles", "color": "#bf5af2", "title": "Applied AI", "text": "Predictive models, forecasting, and LLM/RAG assistants deployed on Azure and Snowflake." },
+    { "icon": "people", "color": "#34c759", "title": "Data literacy", "text": "Workshops and programs that teach teams to use data and AI well." }
+  ],
+  "projects": [
+    {
+      "id": "reimbursement-model",
+      "title": "Reimbursement Likelihood Model",
+      "job": "nyp",
+      "year": "2025",
+      "icon": "cpu",
+      "color": "#5e5ce6",
+      "file": "reimbursement_model.ipynb",
+      "ext": "ipynb",
+      "desc": "Python machine-learning model that predicts healthcare reimbursement likelihood so Revenue Cycle can refer only the cases vendors are likely to recover.",
+      "impact": "Projected 30% fewer unnecessary vendor referrals, +15% reimbursement on referred cases, ~$500K saved annually.",
+      "tags": ["Python", "Machine Learning", "Azure ML", "Revenue Cycle"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
+    },
+    {
+      "id": "rag-assistant",
+      "title": "Enterprise RAG Data Assistant",
+      "job": "nyp",
+      "year": "2025",
+      "icon": "sparkles",
+      "color": "#bf5af2",
+      "file": "rag_assistant.py",
+      "ext": "py",
+      "desc": "In-house LLM assistant using retrieval-augmented generation over proprietary data models, definitions, and dashboards — embedded in a full-stack Access-to-Care web resource.",
+      "impact": "Scaled across multiple teams; fine-tuned open-source Gemma and Llama models on proprietary data.",
+      "tags": ["LLMs", "RAG", "QLoRA", "Vector search", "HTML/CSS/JS", "Azure"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
+    },
+    {
+      "id": "governance-cli",
+      "title": "Data Governance CLI",
+      "job": "nyp",
+      "year": "2025",
+      "icon": "terminal",
+      "color": "#1c1c1e",
+      "file": "govern-cli.sh",
+      "ext": "sh",
+      "desc": "Command-line tool that lets developers query data-governance metadata — documentation, definitions, and owners — without leaving the terminal.",
+      "impact": "Put governance answers where engineers already work.",
+      "tags": ["CLI", "Data Governance", "Developer tooling"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
+    },
+    {
+      "id": "snowflake-cortex",
+      "title": "Snowflake Migration & Cortex Enablement",
+      "job": "nyp",
+      "year": "2025–",
+      "icon": "snowflake",
+      "color": "#29b5e8",
+      "file": "snowflake_cortex.sql",
+      "ext": "sql",
+      "desc": "Stewarded the Snowflake migration, then built Snowflake AI Skills, MCPs, and internal trainings on Cortex AI, CoCo, and Cowork.",
+      "impact": "Moved teams onto a modern cloud warehouse with AI tooling built in.",
+      "tags": ["Snowflake", "Cortex", "MCP", "Training"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
+    },
+    {
+      "id": "jupitergold",
+      "title": "JupiterGOLD Data Warehouse",
+      "job": "nyp",
+      "year": "2022–24",
+      "icon": "database",
+      "color": "#ff9f0a",
+      "file": "JupiterGOLD",
+      "ext": "folder",
+      "desc": "Rolled out the in-house data warehousing initiative with governance policy, reporting-table templates, and in-query QA checks that email database administrators.",
+      "impact": "Star and snowflake schemas for Palliative Care data marts cut query complexity while keeping patient-level detail.",
+      "tags": ["SQL", "Data modeling", "Epic Clarity", "Governance"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
+    },
+    {
+      "id": "powerbi-migration",
+      "title": "Tableau → Power BI Migration",
+      "job": "nyp",
+      "year": "2025",
+      "icon": "swap",
+      "color": "#f2c811",
+      "file": "migration.pbix",
+      "ext": "pbix",
+      "desc": "Moved Tableau dashboards to Microsoft Power BI, overhauling the visualizations and translating calculations to DAX.",
+      "impact": "One BI platform for the department, with rebuilt, cleaner dashboards.",
+      "tags": ["Power BI", "DAX", "Tableau"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
+    },
+    {
+      "id": "revenue-automation",
+      "title": "Revenue Reporting Automation",
+      "job": "nyp",
+      "year": "2019–21",
+      "icon": "bolt",
+      "color": "#34c759",
+      "file": "monthly_finance.py",
+      "ext": "py",
+      "desc": "Led the move of monthly financial reporting from Excel to Python pipelines (Pandas, NumPy, PETL) and automated 9-hospital finance dashboards in Tableau.",
+      "impact": "A 3-day manual process became a 30-minute automated run — over 90% faster.",
+      "tags": ["Python", "Pandas", "Tableau", "Finance KPIs"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
+    },
+    {
+      "id": "forecasting",
+      "title": "ML Forecasting Suite",
+      "job": "iqvia",
+      "year": "2021–",
+      "icon": "chart",
+      "color": "#0a84ff",
+      "file": "forecasting.py",
+      "ext": "py",
+      "desc": "Heads the Machine Learning & Forecasting initiative: Prophet models tailored to each product, brand, and client, wrapped in Plotly and Tkinter tools for analysts.",
+      "impact": "Manages and leads 3 analysts; forecasts feed quarterly business reviews for Pfizer, Novartis, AbbVie and others.",
+      "tags": ["Prophet", "Plotly", "Tkinter", "Forecasting"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
+    },
+    {
+      "id": "sproc-automation",
+      "title": "Accumulator & Maximizer Automation",
+      "job": "iqvia",
+      "year": "2021–",
+      "icon": "database",
+      "color": "#30b0c7",
+      "file": "accumulator.sql",
+      "ext": "sql",
+      "desc": "Automated Accumulator and Maximizer solutions with SQL stored procedures, replacing ad-hoc analyst querying.",
+      "impact": "Cut concurrent server load and manual querying by 90%.",
+      "tags": ["SQL", "Stored procedures", "Automation"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
+    },
+    {
+      "id": "ai-adoption",
+      "title": "AI Developer Tooling Adoption",
+      "job": "iqvia",
+      "year": "2021–",
+      "icon": "sparkles",
+      "color": "#ff375f",
+      "file": "ai-context.md",
+      "ext": "md",
+      "desc": "Leads AI strategy and adoption, bringing Cursor, Copilot, Claude Code, and OpenAI Codex into team workflows, plus a vector-based chatbot for schema navigation.",
+      "impact": "A shared context repository keeps business logic and generated output consistent.",
+      "tags": ["Claude Code", "Cursor", "Copilot", "Codex"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
+    },
+    {
+      "id": "temple-dashboards",
+      "title": "University Executive Dashboards",
+      "job": "temple",
+      "year": "2022",
+      "icon": "building",
+      "color": "#9d2235",
+      "file": "executive.twbx",
+      "ext": "twbx",
+      "desc": "Multi-page Tableau dashboards for the university president and provosts covering finance, academics, athletics, and comparative trends.",
+      "impact": "Custom operational KPIs and support for IPEDS data submission.",
+      "tags": ["Tableau", "KPIs", "Higher-ed"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
+    },
+    {
+      "id": "data-literacy",
+      "title": "Data Literacy & AI Upskilling",
+      "job": "nyp",
+      "year": "2025–",
+      "icon": "people",
+      "color": "#ff9500",
+      "file": "workshops.key",
+      "ext": "key",
+      "desc": "Organization-wide data literacy and AI upskilling programs — workshops, curated resources, and advising leadership on scalable AI.",
+      "impact": "Helps clinical and IT teams find and adopt high-impact AI use cases.",
+      "tags": ["Training", "AI strategy", "Change management"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
+    },
+    {
+      "id": "agent-harness",
+      "title": "Multi-Agent Execution Harness",
+      "job": "iqvia",
+      "year": "2025–",
+      "icon": "cpu",
+      "color": "#5856d6",
+      "file": "agent_harness.py",
+      "ext": "py",
+      "desc": "Production-ready multi-agent execution harness built on LangGraph and the Cursor SDK, used across analytics teams.",
+      "impact": "Reduced AI tooling costs by 66%.",
+      "tags": ["LangGraph", "Cursor SDK", "Agents", "Python"],
+      "visibility": { "portfolio": false, "os": true, "chatbot": true }
+    },
+    {
+      "id": "claims-cupid",
+      "title": "Claims Cupid",
+      "org": "Google Hackathon · Winner",
+      "year": "Nov 2025",
+      "icon": "star",
+      "color": "#ea4335",
+      "file": "claims_cupid.ipynb",
+      "ext": "ipynb",
+      "desc": "AI-powered denial-management app that helps providers reclaim spend on denied insurance claims: an XGBoost model predicts appeal success, and Gemini 2.5 Flash drives a chat interface with vendor recommendations and reimbursement estimates.",
+      "impact": "Won the Google Hackathon; shows a path to significant healthcare cost savings.",
+      "tags": ["XGBoost", "Gemini", "LLMs", "Revenue Cycle"],
+      "visibility": { "portfolio": true, "os": true, "chatbot": true }
+    },
+    {
+      "id": "rva-thesis",
+      "title": "Room Turnover & Remote Video Auditing",
+      "org": "Northwell Health · Hofstra thesis",
+      "year": "Jan 2018",
+      "icon": "clock",
+      "color": "#8e8e93",
+      "file": "rva_thesis.pdf",
+      "ext": "pdf",
+      "desc": "Studied how Remote Video Auditing can speed hospital room turnover across nursing, EVS, bed management, and HR.",
+      "impact": "Recommendations could cut turnover time by 35%.",
+      "tags": ["Process improvement", "Healthcare operations", "Research"],
+      "visibility": { "portfolio": true, "os": true, "chatbot": true }
+    }
+  ]
+}
