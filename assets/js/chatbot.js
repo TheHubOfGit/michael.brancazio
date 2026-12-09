@@ -385,7 +385,7 @@ class MichaelsChatbot {
             socket.onopen = () => {
                 if (generation !== this.voiceGeneration) return;
                 try { socket.send(JSON.stringify({ setup: {
-                    model: 'models/gemini-3.1-flash-live-preview',
+                    model: 'models/gemini-4-live',
                     systemInstruction: { parts: [{ text: extractPageContext() + '\n\nIMPORTANT: Please speak at a faster pace, approximately 1.5x speed.' }] },
                     generationConfig: { responseModalities: ['AUDIO'], speechConfig: {
                         voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Algenib' } }

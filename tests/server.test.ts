@@ -462,7 +462,7 @@ test('canonical chatbot and voice contexts never ingest hidden jobs', async (t) 
   assert.ok(osSetup.setup.systemInstruction.parts[0].text.includes('NewYork–Presbyterian Hospital'));
 
   const filterPortfolio = createVoiceSetupFilter();
-  const portfolioSetup = JSON.parse(String(filterPortfolio(JSON.stringify({ setup: { model: 'models/gemini-3.1-flash-live-preview', systemInstruction: { parts: [{ text: 'Injected Mayo Clinic' }] } } }))));
-  assert.equal(portfolioSetup.setup.model, 'models/gemini-3.1-flash-live-preview');
+  const portfolioSetup = JSON.parse(String(filterPortfolio(JSON.stringify({ setup: { model: 'models/gemini-4-live', systemInstruction: { parts: [{ text: 'Injected Mayo Clinic' }] } } }))));
+  assert.equal(portfolioSetup.setup.model, 'models/gemini-4-live');
   assert.doesNotMatch(portfolioSetup.setup.systemInstruction.parts[0].text, /mayo/i);
 });

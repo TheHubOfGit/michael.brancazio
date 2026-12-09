@@ -3,7 +3,7 @@ export const CONFIG = {
   MODELS: {
     PRIMARY: 'gemini-2.5-flash-lite',
     FALLBACK: 'gemini-3.5-flash-lite',
-    LIVE: 'models/gemini-3.8-live',
+    LIVE: 'models/gemini-4-live',
   },
   LIVE_VOICE: 'Algenib',
   GEMINI_API_BASE: 'https://generativelanguage.googleapis.com/v1beta/models',
