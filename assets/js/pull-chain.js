@@ -545,7 +545,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Function to request device orientation permission (iOS 13+)
     async function requestGyroscopePermission() {
-        if (permissionRequested) return false;
+        if (permissionRequested || Portfolio.reduceMotion()) return false;
         permissionRequested = true;
 
         if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
@@ -568,7 +568,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Function to enable gyroscope
     function enableGyroscope() {
-        if (gyroscopeSupported) return; // Already enabled
+        if (gyroscopeSupported || Portfolio.reduceMotion()) return; // Already enabled, or the visitor asked for less motion
 
         window.addEventListener('deviceorientation', handleDeviceOrientation, { passive: true });
         gyroscopeSupported = true;

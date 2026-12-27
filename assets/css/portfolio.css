@@ -42,7 +42,8 @@ button:disabled { opacity: 0.55; cursor: wait; }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-    .cursor-halo, #chain-container, .status-ping { display: none !important; }
+    /* The lamp chain stays: it is the only theme switch, and it only moves when pulled. */
+    .cursor-halo, .status-ping { display: none !important; }
     .suggestions-track { transform: none !important; }
 }
 

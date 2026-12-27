@@ -146,35 +146,38 @@ try {
     await page.pdf({ path: 'test-results/browser/portfolio.pdf', format: 'A4', printBackground: true });
     await context.close();
 
-    // The theme changes when the lamp chain is pulled down far enough. Reduced motion hides the chain.
-    const withMotion = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
-    const chainPage = await withMotion.newPage();
-    await chainPage.route('**/googletagmanager.com/**', route => route.fulfill({ body: '' }));
-    await chainPage.route(url => url.hostname.endsWith('.workers.dev') || url.port === '8787', route => route.fulfill({ status: 404, body: '' }));
-    await chainPage.goto(`${origin}/main.html`);
-    assert.equal(await chainPage.evaluate(() => document.body.classList.contains('dark-mode')), true, 'dark theme by default');
-    // Wait for the chain to hang still, then find its lowest drawn point.
-    let chainEnd = 0;
-    for (let previous = -1; !chainEnd || chainEnd !== previous;) {
-        previous = chainEnd;
-        await delay(300);
-        chainEnd = await chainPage.locator('#chain-container canvas').evaluate(canvas => {
-            const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
-            let pixel = data.length - 1;
-            while (pixel > 0 && data[pixel] < 100) pixel -= 4;
-            return Math.floor(pixel / 4 / canvas.width) * canvas.offsetHeight / canvas.height;
-        });
+    // The theme changes when the lamp chain is pulled down far enough. It is the only theme switch,
+    // so it must also work with reduced motion.
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+        const chainContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion });
+        const chainPage = await chainContext.newPage();
+        await chainPage.route('**/googletagmanager.com/**', route => route.fulfill({ body: '' }));
+        await chainPage.route(url => url.hostname.endsWith('.workers.dev') || url.port === '8787', route => route.fulfill({ status: 404, body: '' }));
+        await chainPage.goto(`${origin}/main.html`);
+        assert.equal(await chainPage.evaluate(() => document.body.classList.contains('dark-mode')), true, 'dark theme by default');
+        // Wait for the chain to hang still, then find its lowest drawn point.
+        let chainEnd = 0;
+        for (let previous = -1; !chainEnd || chainEnd !== previous;) {
+            previous = chainEnd;
+            await delay(300);
+            chainEnd = await chainPage.locator('#chain-container canvas').evaluate(canvas => {
+                const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+                let pixel = data.length - 1;
+                while (pixel > 0 && data[pixel] < 100) pixel -= 4;
+                return Math.floor(pixel / 4 / canvas.width) * canvas.offsetHeight / canvas.height;
+            });
+        }
+        const chain = await chainPage.locator('#chain-container').boundingBox();
+        const grab = { x: chain.x + chain.width / 2, y: chain.y + chainEnd - 7 };
+        await chainPage.mouse.move(grab.x, grab.y);
+        await chainPage.mouse.down();
+        await delay(150); // the physics engine needs a few frames to take hold
+        await chainPage.mouse.move(grab.x, grab.y + 170, { steps: 10 });
+        await chainPage.waitForFunction(() => !document.body.classList.contains('dark-mode'), null, { timeout: 5000 });
+        await chainPage.mouse.up();
+        assert.equal(await chainPage.evaluate(() => localStorage.getItem('theme')), 'light', `chain with reduced motion: ${reducedMotion}`);
+        await chainContext.close();
     }
-    const chain = await chainPage.locator('#chain-container').boundingBox();
-    const grab = { x: chain.x + chain.width / 2, y: chain.y + chainEnd - 7 };
-    await chainPage.mouse.move(grab.x, grab.y);
-    await chainPage.mouse.down();
-    await delay(150); // the physics engine needs a few frames to take hold
-    await chainPage.mouse.move(grab.x, grab.y + 170, { steps: 10 });
-    await chainPage.waitForFunction(() => !document.body.classList.contains('dark-mode'), null, { timeout: 5000 });
-    await chainPage.mouse.up();
-    assert.equal(await chainPage.evaluate(() => localStorage.getItem('theme')), 'light');
-    await withMotion.close();
 
     // The portfolio's content must be readable when scripts are unavailable.
     const noScript = await browser.newContext({ javaScriptEnabled: false });
