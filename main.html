@@ -1647,7 +1647,8 @@
             const clearButton = document.getElementById('clear-filter-btn');
             const keywordButtons = document.querySelectorAll('.filter-keyword');
             // Define the areas where text should be highlighted (excluding profile card)
-            const contentAreas = document.querySelectorAll('.experience-description p, .experience-description li, .experience-company, .cert-title, .skill-tag');
+            // Looked up on each use, because the résumé data replaces the cards after the page loads
+            const getContentAreas = () => document.querySelectorAll('.experience-description p, .experience-description li, .experience-company, .cert-title, .skill-tag');
             keywordButtons.forEach(button => button.setAttribute('aria-pressed', 'false'));
 
             // 1. Fade in filter box
@@ -1659,7 +1660,7 @@
 
             // Function to remove existing highlights
             function removeHighlights() {
-                contentAreas.forEach(area => {
+                getContentAreas().forEach(area => {
                     Array.from(area.classList).filter(name => name === 'highlight' || name.startsWith('highlight-'))
                         .forEach(name => area.classList.remove(name));
                 });
@@ -1688,22 +1689,34 @@
                     });
                 }
                 // --- End Google Analytics Event ---
+                markMatches(keyword, highlightTerm);
+                keywordButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.keyword === keyword)));
+
+                if (clearButton) clearButton.style.display = 'block'; // Show clear button
+                if (filterBox) filterBox.classList.add('filter-active'); // Add active class
+            }
+
+            function markMatches(keyword, highlightTerm) {
                 const highlightClass = `highlight highlight-${highlightTerm.toLowerCase().replace(/\s+/g, '')}`;
                 const terms = {
                     'AI': /\bAI\b|artificial intelligence/i,
                     'Python': /\b(?:Python|Plotly|Prophet|Pandas)\b/i,
                     'Power BI': /power\s?bi/i
                 };
-                contentAreas.forEach(area => {
+                getContentAreas().forEach(area => {
                     const matches = terms[keyword] ? terms[keyword].test(area.textContent)
                         : area.textContent.toLowerCase().includes(keyword.toLowerCase());
                     if (matches) area.classList.add(...highlightClass.split(' '));
                 });
-                keywordButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.keyword === keyword)));
-
-                if (clearButton) clearButton.style.display = 'block'; // Show clear button
-                if (filterBox) filterBox.classList.add('filter-active'); // Add active class
             }
+
+            // Keep a filter that was chosen before the résumé data arrived
+            document.addEventListener('resume:rendered', () => {
+                const active = document.querySelector('.filter-keyword[aria-pressed="true"]');
+                if (!active) return;
+                markMatches(active.dataset.keyword, active.dataset.highlightTerm || active.dataset.keyword);
+                scrollCardsToFirstMatch();
+            });
 
             // Function to scroll cards to the first highlighted element
             function scrollCardsToFirstMatch() {

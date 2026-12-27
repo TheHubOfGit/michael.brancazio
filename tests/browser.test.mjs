@@ -10,9 +10,7 @@ import { getPublicResume } from '../src/server/services/resume';
 // Remove an entry once it is fixed.
 const KNOWN_ISSUES = {
     // Site colors below the 4.5:1 contrast guideline.
-    'color-contrast': '.filter-keyword, .skill-tag, .card-section-title, .experience-title.project-link',
-    // Cards added when the résumé data arrives miss the keyboard setup that portfolio.js does at page load.
-    'scrollable-region-focusable': '.card-scrollable-content'
+    'color-contrast': '.filter-keyword, .skill-tag, .card-section-title, .experience-title.project-link'
 };
 
 const port = process.env.BROWSER_TEST_PORT || '4179';
@@ -42,11 +40,14 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/googletagmanager.com/**', route => route.fulfill({ body: '' }));
     let calls = 0;
+    let releaseResume;
+    let resumeReady = Promise.resolve();
     let releaseFirstResponse;
     const firstResponse = new Promise(resolve => { releaseFirstResponse = resolve; });
     await page.route(url => url.hostname.endsWith('.workers.dev') || url.port === '8787', async route => {
         // Every visit loads the résumé data, which replaces the cards in the HTML. That is not an AI call.
         if (new URL(route.request().url()).pathname === '/api/resume') {
+            await resumeReady;
             return route.fulfill({ json: getPublicResume('portfolio'), headers: { 'Access-Control-Allow-Origin': '*' } });
         }
         calls++;
@@ -58,14 +59,26 @@ try {
     await page.getByText('(Press enter)').waitFor();
     await page.keyboard.press('Enter');
     await page.waitForURL('**/main.html');
+    // Hold the résumé data back, to choose a filter before the cards are replaced.
+    resumeReady = new Promise(resolve => { releaseResume = resolve; });
     await page.goto(`${origin}/main.html?show=lol`);
     await page.locator('.integrated-chatbot.visible').waitFor();
     assert.equal(calls, 0, 'loading the portfolio must not call the AI service');
     assert.equal(await page.locator('iframe[src]').count(), 0, 'project frames start unloaded');
 
-    await page.locator('.filter-keyword[data-keyword="Python"]').click();
-    assert.ok(await page.locator('.highlight').count() > 0);
-    assert.equal(await page.locator('.filter-keyword[data-keyword="Python"]').getAttribute('aria-pressed'), 'true');
+    const python = page.locator('.filter-keyword[data-keyword="Python"]');
+    await python.click();
+    releaseResume();
+    await page.waitForFunction(() => window.__PORTFOLIO_RESUME_DATA__);
+    assert.equal(await python.getAttribute('aria-pressed'), 'true');
+    assert.ok(await page.locator('#current-experience-container .highlight').count() > 0, 'a filter must survive the résumé data arriving');
+    for (const button of await page.locator('.filter-keyword').all()) {
+        await button.click();
+        const keyword = await button.getAttribute('data-keyword');
+        assert.equal(await button.getAttribute('aria-pressed'), 'true');
+        assert.ok(await page.locator('.experience-card .highlight, .card .highlight').count() > 0, `${keyword} must highlight something`);
+        console.log(`Filter ${keyword}: ${await page.locator('.highlight').count()} highlights`);
+    }
     await page.locator('#clear-filter-btn').click();
     assert.equal(await page.locator('.highlight').count(), 0);
 

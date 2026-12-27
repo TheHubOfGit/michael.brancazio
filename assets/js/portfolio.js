@@ -143,12 +143,16 @@
             else if (!event.shiftKey && root.document.activeElement === last) { event.preventDefault(); first.focus(); }
         }
     });
-    root.document.addEventListener('DOMContentLoaded', () => {
+    function makeCardsFocusable() {
         root.document.querySelectorAll('.card-scrollable-content').forEach(element => {
             element.tabIndex = 0;
             element.setAttribute('role', 'region');
             element.setAttribute('aria-label', element.querySelector('.experience-title, .card-section-title')?.textContent.trim() || 'Portfolio details');
         });
+    }
+    root.document.addEventListener('resume:rendered', makeCardsFocusable); // the résumé data brings new cards
+    root.document.addEventListener('DOMContentLoaded', () => {
+        makeCardsFocusable();
         root.document.querySelectorAll('.horizontal-scroll-container').forEach((container) => {
             container.tabIndex = 0;
             container.setAttribute('role', 'region');
